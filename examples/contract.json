@@ -1,0 +1,16 @@
+{
+  "columns": {
+    "id": {"kind":"string"},
+    "title": {"kind":"string"},
+    "content": {"kind":"string"},
+    "question": {"kind":"string"},
+    "answer": {"kind":"string"},
+    "views": {"kind":"integer","minimum":0},
+    "clicks": {"kind":"integer","minimum":0},
+    "email": {"kind":"string","required":false}
+  },
+  "primary_key":"id",
+  "output_fields":["id","title","content","question","answer","views","clicks"],
+  "quality_threshold":0.66,
+  "features":[{"name":"click_rate","op":"ratio","fields":["clicks","views"]},{"name":"content_length","op":"length","fields":["content"]}]
+}

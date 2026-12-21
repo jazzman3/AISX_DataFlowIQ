@@ -1,0 +1,283 @@
+{
+  "batch": {
+    "request_id": "demo-6bc460b2b3314aba94117a6c78781a75",
+    "dataset": "docs",
+    "source": "synthetic",
+    "mode": "batch",
+    "created_at": "2026-12-21T00:21:15.295350+00:00",
+    "status": "published",
+    "input_count": 3,
+    "accepted_count": 2,
+    "rejected_count": 1,
+    "version_id": "bc5aec14090630e2943050937de44686702a8b4b74772dbe94b30452b05b2e37",
+    "details": {
+      "engine": "python",
+      "quality_score": 0.6666666666666666,
+      "rejected": [
+        {
+          "errors": [
+            "views:minimum"
+          ],
+          "row": 2
+        }
+      ],
+      "upstream_version": null
+    }
+  },
+  "replay_identical": true,
+  "version": {
+    "id": "bc5aec14090630e2943050937de44686702a8b4b74772dbe94b30452b05b2e37",
+    "dataset": "docs",
+    "created_at": "2026-12-21T00:21:15.295350+00:00",
+    "upstream_version": null,
+    "contract": {
+      "columns": {
+        "answer": {
+          "kind": "string",
+          "maximum": null,
+          "minimum": null,
+          "required": true
+        },
+        "clicks": {
+          "kind": "integer",
+          "maximum": null,
+          "minimum": 0.0,
+          "required": true
+        },
+        "content": {
+          "kind": "string",
+          "maximum": null,
+          "minimum": null,
+          "required": true
+        },
+        "email": {
+          "kind": "string",
+          "maximum": null,
+          "minimum": null,
+          "required": false
+        },
+        "id": {
+          "kind": "string",
+          "maximum": null,
+          "minimum": null,
+          "required": true
+        },
+        "question": {
+          "kind": "string",
+          "maximum": null,
+          "minimum": null,
+          "required": true
+        },
+        "title": {
+          "kind": "string",
+          "maximum": null,
+          "minimum": null,
+          "required": true
+        },
+        "views": {
+          "kind": "integer",
+          "maximum": null,
+          "minimum": 0.0,
+          "required": true
+        }
+      },
+      "features": [
+        {
+          "fields": [
+            "clicks",
+            "views"
+          ],
+          "name": "click_rate",
+          "op": "ratio"
+        },
+        {
+          "fields": [
+            "content"
+          ],
+          "name": "content_length",
+          "op": "length"
+        }
+      ],
+      "output_fields": [
+        "id",
+        "title",
+        "content",
+        "question",
+        "answer",
+        "views",
+        "clicks"
+      ],
+      "primary_key": "id",
+      "quality_threshold": 0.66
+    },
+    "records": [
+      {
+        "answer": "Seals and bearings.",
+        "click_rate": 0.12,
+        "clicks": 12,
+        "content": "Inspect seals and bearings before returning a pump to service.",
+        "content_length": 62,
+        "id": "D001",
+        "question": "What should be inspected?",
+        "title": "Pump maintenance",
+        "views": 100
+      },
+      {
+        "answer": "Before publication.",
+        "click_rate": 0.1,
+        "clicks": 8,
+        "content": "Validate required fields and numeric ranges before publication.",
+        "content_length": 63,
+        "id": "D002",
+        "question": "When should validation occur?",
+        "title": "Data quality",
+        "views": 80
+      }
+    ],
+    "row_count": 2
+  },
+  "lineage": {
+    "nodes": [
+      {
+        "id": "3c457e5f94213b4ad1a387a6fee8c3ca3a715a4f51cf81d37004943a3551d8b1",
+        "dataset": "derived",
+        "created_at": "2026-12-21T00:21:15.301933+00:00",
+        "upstream_version": "bc5aec14090630e2943050937de44686702a8b4b74772dbe94b30452b05b2e37",
+        "row_count": 2,
+        "runs": [
+          {
+            "request_id": "child-6bc460b2b3314aba94117a6c78781a75",
+            "source": "synthetic",
+            "mode": "batch",
+            "created_at": "2026-12-21T00:21:15.301933+00:00"
+          }
+        ]
+      },
+      {
+        "id": "bc5aec14090630e2943050937de44686702a8b4b74772dbe94b30452b05b2e37",
+        "dataset": "docs",
+        "created_at": "2026-12-21T00:21:15.295350+00:00",
+        "upstream_version": null,
+        "row_count": 2,
+        "runs": [
+          {
+            "request_id": "demo-6bc460b2b3314aba94117a6c78781a75",
+            "source": "synthetic",
+            "mode": "batch",
+            "created_at": "2026-12-21T00:21:15.295350+00:00"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "bc5aec14090630e2943050937de44686702a8b4b74772dbe94b30452b05b2e37",
+        "to": "3c457e5f94213b4ad1a387a6fee8c3ca3a715a4f51cf81d37004943a3551d8b1"
+      }
+    ]
+  },
+  "blocked": {
+    "request_id": "blocked-6bc460b2b3314aba94117a6c78781a75",
+    "dataset": "docs",
+    "source": "synthetic",
+    "mode": "batch",
+    "created_at": "2026-12-21T00:21:15.303763+00:00",
+    "status": "blocked",
+    "input_count": 3,
+    "accepted_count": 2,
+    "rejected_count": 1,
+    "version_id": null,
+    "details": {
+      "engine": "python",
+      "quality_score": 0.6666666666666666,
+      "rejected": [
+        {
+          "errors": [
+            "views:minimum"
+          ],
+          "row": 2
+        }
+      ],
+      "upstream_version": null
+    }
+  },
+  "stream": {
+    "request_id": "stream-6bc460b2b3314aba94117a6c78781a75",
+    "dataset": "docs",
+    "source": "synthetic",
+    "mode": "stream",
+    "created_at": "2026-12-21T00:21:15.305394+00:00",
+    "status": "published",
+    "input_count": 1,
+    "accepted_count": 1,
+    "rejected_count": 0,
+    "version_id": "5964d758023c5de148223946ae674865d2bb9723f9cbf7f97c4d623af3030b6d",
+    "details": {
+      "engine": "python",
+      "quality_score": 1.0,
+      "rejected": [],
+      "upstream_version": null
+    }
+  },
+  "rag": [
+    {
+      "id": "82edeb547e258269c0e63775e56d9d79a7196380fabd8627a2abada7bfe7e0b4",
+      "metadata": {
+        "chunk": 0,
+        "record_id": "D001",
+        "version": "bc5aec14090630e2943050937de44686702a8b4b74772dbe94b30452b05b2e37"
+      },
+      "text": "Inspect seals and bearings before returning a pump to service."
+    },
+    {
+      "id": "09da46a8a00599b957b1edd82f08d4da738e75da2e1c67f99f25e7a2b10a2e23",
+      "metadata": {
+        "chunk": 0,
+        "record_id": "D002",
+        "version": "bc5aec14090630e2943050937de44686702a8b4b74772dbe94b30452b05b2e37"
+      },
+      "text": "Validate required fields and numeric ranges before publication."
+    }
+  ],
+  "sft": [
+    {
+      "messages": [
+        {
+          "content": "What should be inspected?",
+          "role": "user"
+        },
+        {
+          "content": "Seals and bearings.",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "content": "When should validation occur?",
+          "role": "user"
+        },
+        {
+          "content": "Before publication.",
+          "role": "assistant"
+        }
+      ]
+    }
+  ],
+  "analytics": {
+    "runs": 4,
+    "records": 10,
+    "rejected": 3,
+    "blocked": 1,
+    "versions": 3,
+    "stream_hours": [
+      {
+        "hour": "2026-12-21T00",
+        "runs": 1,
+        "records": 1,
+        "rejected": 0
+      }
+    ]
+  }
+}

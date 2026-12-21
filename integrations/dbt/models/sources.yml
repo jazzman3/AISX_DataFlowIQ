@@ -1,0 +1,16 @@
+version: 2
+sources:
+  - name: control
+    schema: public
+    tables:
+      - name: runs
+      - name: versions
+models:
+  - name: quality_daily
+    columns:
+      - name: dataset
+        data_tests: [not_null]
+  - name: dataset_catalog
+    columns:
+      - name: id
+        data_tests: [unique, not_null]

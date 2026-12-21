@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "aisx-dataflowiq"
+version = "1.0.0"
+requires-python = ">=3.11,<3.14"
+dependencies = ["fastapi>=0.115,<1","uvicorn>=0.30,<1","pydantic>=2.8,<3"]
+[project.optional-dependencies]
+enterprise = ["psycopg[binary]>=3.2,<4","polars>=1.20,<2","confluent-kafka>=2.6,<3"]
+quality = ["great-expectations>=1.3,<2","pandas>=2.1,<3"]
+dev = ["pytest>=8,<10","httpx>=0.27,<1"]
+[project.scripts]
+dataflowiq = "dataflowiq.cli:main"
+[tool.setuptools.packages.find]
+include = ["dataflowiq*"]
+[tool.setuptools.package-data]
+dataflowiq = ["static/*"]

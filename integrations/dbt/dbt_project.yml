@@ -1,0 +1,8 @@
+name: aisx_dataflow
+version: '1.0.0'
+config-version: 2
+profile: aisx_dataflow
+model-paths: ["models"]
+models:
+  aisx_dataflow:
+    +materialized: view

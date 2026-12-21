@@ -1,0 +1,5 @@
+[
+ {"id":"D001","title":"Pump maintenance","content":"Inspect seals and bearings before returning a pump to service.","question":"What should be inspected?","answer":"Seals and bearings.","views":100,"clicks":12,"email":"synthetic@example.invalid"},
+ {"id":"D002","title":"Data quality","content":"Validate required fields and numeric ranges before publication.","question":"When should validation occur?","answer":"Before publication.","views":80,"clicks":8},
+ {"id":"D003","title":"Bad row","content":"Synthetic invalid record.","question":"Is this valid?","answer":"No.","views":-1,"clicks":2}
+]
